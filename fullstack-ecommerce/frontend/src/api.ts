@@ -1,5 +1,5 @@
 import type {Auth,Cart,Order,Product} from './types'
-const BASE='http://localhost:8080/api'
+const BASE = `${(import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '')}/api`;
 let token=localStorage.getItem('token')||''
 export function setToken(value:string){token=value;if(value)localStorage.setItem('token',value);else localStorage.removeItem('token')}
 async function request<T>(path:string,init:RequestInit={}):Promise<T>{
